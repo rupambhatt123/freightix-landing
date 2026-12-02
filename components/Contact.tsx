@@ -105,17 +105,16 @@ export default function Contact() {
       className={`${font.className} relative overflow-hidden bg-white px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10`}
     >
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-7 lg:grid-cols-[445fr_735fr] lg:gap-10">
-        {/* Left Dark Form Card with Subtle Orange Accent Corners */}
         <div className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -left-2.5 top-5 z-0 h-14 w-6 rounded-l-lg sm:-left-3.5 sm:top-6 sm:h-16 sm:w-8"
-            style={{ background: ORANGE }}
+            className="pointer-events-none absolute -left-2.5 -top-2.5 z-0 h-20 w-20 rounded-tl-[22px] border-l-[3px] border-t-[3px] sm:-left-3 sm:-top-3 sm:h-24 sm:w-24"
+            style={{ borderColor: ORANGE }}
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2.5 left-6 z-0 h-4 w-20 rounded-b-lg sm:-bottom-3 sm:left-8 sm:h-5 sm:w-24"
-            style={{ background: ORANGE }}
+            className="pointer-events-none absolute -bottom-2.5 -right-2.5 z-0 h-20 w-20 rounded-br-[22px] border-b-[3px] border-r-[3px] sm:-bottom-3 sm:-right-3 sm:h-24 sm:w-24"
+            style={{ borderColor: ORANGE }}
           />
 
           <div
@@ -276,7 +275,6 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Right Info & Highlights Column */}
         <div className="min-w-0">
           <div className="mb-2.5 flex items-center gap-3">
             <span
@@ -314,7 +312,6 @@ export default function Contact() {
             {contactData.subtitle}
           </p>
 
-          {/* Contact Info Row */}
           <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-0">
             {contactData.infoItems.map((c, i) => {
               const Icon = contactIconMap[c.icon] || Phone;
@@ -354,7 +351,6 @@ export default function Contact() {
 
           <hr className="my-5 border-[#E2E8F0]" />
 
-          {/* Highlights Row */}
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-0">
             {contactData.highlights.map((h, i) => {
               const Icon = highlightIconMap[h.icon] || Truck;
@@ -369,7 +365,7 @@ export default function Contact() {
                     <Icon
                       className="h-5 w-5 sm:h-6 sm:w-6"
                       strokeWidth={1.7}
-                      style={{ color: i === 0 ? INK : ORANGE }}
+                      style={{ color: ORANGE }}
                     />
                   </span>
                   <p

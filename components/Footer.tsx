@@ -199,21 +199,23 @@ export default function Footer() {
             </p>
           </motion.div>
 
-          <motion.div
-            {...col(1)}
-            className="min-w-0 lg:border-l lg:border-white/15 lg:pl-8 xl:pl-10"
-          >
-            <ColumnTitle>{footerData.quickLinksHeading}</ColumnTitle>
-            <LinkList items={footerData.quickLinks} />
-          </motion.div>
+          <div className="grid grid-cols-2 gap-4 sm:contents">
+            <motion.div
+              {...col(1)}
+              className="min-w-0 lg:border-l lg:border-white/15 lg:pl-8 xl:pl-10"
+            >
+              <ColumnTitle>{footerData.quickLinksHeading}</ColumnTitle>
+              <LinkList items={footerData.quickLinks} />
+            </motion.div>
 
-          <motion.div
-            {...col(2)}
-            className="min-w-0 lg:border-l lg:border-white/15 lg:pl-8 xl:pl-10"
-          >
-            <ColumnTitle>{footerData.supportHeading}</ColumnTitle>
-            <LinkList items={footerData.supportLinks} />
-          </motion.div>
+            <motion.div
+              {...col(2)}
+              className="min-w-0 lg:border-l lg:border-white/15 lg:pl-8 xl:pl-10"
+            >
+              <ColumnTitle>{footerData.supportHeading}</ColumnTitle>
+              <LinkList items={footerData.supportLinks} />
+            </motion.div>
+          </div>
 
           <motion.div
             {...col(3)}

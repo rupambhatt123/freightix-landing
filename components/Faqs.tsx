@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { Plus_Jakarta_Sans } from "next/font/google";
@@ -23,14 +23,38 @@ export default function Faqs() {
   const faqData =
     websiteData.categories.LogisticsCargo.sections.Faqs.variants.FreightFaqs1;
 
+  const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const [openIndex, setOpenIndex] = useState<number | null>(
     faqData.defaultOpenIndex
   );
+  const [highlighted, setHighlighted] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const onScroll = () => {
+      const rect = el.getBoundingClientRect();
+      const trigger = window.innerHeight * 0.72;
+      setHighlighted(rect.top <= trigger && rect.bottom >= 140);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   let wordIndex = 0;
 
   return (
     <section
+      ref={sectionRef}
       id={faqData.sectionId}
       className={`${font.className} relative overflow-hidden bg-gradient-to-b from-white via-[#FBFCFE] to-[#F3F6FA] px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10`}
     >
@@ -85,8 +109,8 @@ export default function Faqs() {
               whileInView={{ opacity: 1, letterSpacing: "0.28em" }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.85, ease: "easeOut" }}
-              style={{ color: INK }}
-              className="text-xs font-bold uppercase sm:text-sm"
+              style={{ color: highlighted ? ORANGE : INK }}
+              className="text-xs font-bold uppercase transition-colors duration-300 sm:text-sm"
             >
               {faqData.badge}
             </motion.span>
@@ -107,6 +131,7 @@ export default function Faqs() {
               >
                 {line.map((w) => {
                   const i = wordIndex++;
+                  const isAccent = Boolean(w.accent);
                   return (
                     <span
                       key={`${w.t}-${i}`}
@@ -121,8 +146,12 @@ export default function Faqs() {
                           delay: 0.12 + i * 0.07,
                           ease: EASE,
                         }}
-                        className="inline-block"
-                        style={{ color: w.accent ? ORANGE : undefined }}
+                        className={`inline-block rounded-md transition-all duration-300 ${
+                          isAccent && highlighted
+                            ? "bg-[#FFF1E6] px-2 shadow-[inset_0_-3px_0_#F26A0D]"
+                            : ""
+                        }`}
+                        style={{ color: isAccent ? ORANGE : undefined }}
                       >
                         {w.t}
                       </motion.span>
@@ -235,4 +264,3 @@ export default function Faqs() {
     </section>
   );
 }
-

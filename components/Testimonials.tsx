@@ -42,7 +42,7 @@ function Card({
   return (
     <article
       onClick={onSelect}
-      className={`group relative flex h-full cursor-pointer flex-col rounded-[18px] border bg-white px-5 pb-5 pt-5 transition-all duration-300 sm:px-6 sm:pb-6 sm:pt-6 ${
+      className={`group relative flex h-full min-h-[255px] cursor-pointer flex-col rounded-[18px] border bg-white px-5 pb-5 pt-5 transition-all duration-300 sm:min-h-[270px] sm:px-6 sm:pb-6 sm:pt-6 ${
         active
           ? "border-[#F4C9A8] shadow-[0_18px_36px_-20px_rgba(242,106,13,0.4)]"
           : "border-slate-200/80 shadow-[0_10px_24px_-18px_rgba(10,31,68,0.28)] hover:shadow-[0_16px_32px_-20px_rgba(10,31,68,0.36)]"
@@ -51,27 +51,29 @@ function Card({
       <motion.div
         animate={{ scale: active ? 1.05 : 1, rotate: active ? -3 : 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 18 }}
-        className="origin-left"
+        className="origin-left shrink-0"
       >
         <QuoteMark className="h-7 w-10 sm:h-8 sm:w-12" />
       </motion.div>
 
-      <p className="mt-3 flex-1 text-sm italic leading-[1.6] text-[#1F2937] sm:text-base">
+      <p className="mt-3 line-clamp-4 flex-1 text-sm italic leading-[1.6] text-[#1F2937] sm:text-base">
         &ldquo;{item.quote}&rdquo;
       </p>
 
       <span
-        className="my-3.5 block h-[3px] rounded-full transition-all duration-300"
+        className="my-3.5 block h-[3px] shrink-0 rounded-full transition-all duration-300"
         style={{ background: ORANGE, width: active ? 60 : 40 }}
       />
 
       <h3
-        className="text-base font-extrabold leading-snug sm:text-lg"
+        className="truncate text-base font-extrabold leading-snug sm:text-lg"
         style={{ color: NAVY }}
       >
         {item.name}
       </h3>
-      <p className="mt-0.5 text-xs text-[#374151] sm:text-sm">{item.role}</p>
+      <p className="mt-0.5 truncate text-xs text-[#374151] sm:text-sm">
+        {item.role}
+      </p>
     </article>
   );
 }
@@ -107,9 +109,10 @@ export default function Testimonials() {
   }, [active, paused, reduce, total, testimonialsData.autoplayMs]);
 
   const desktopCount = Math.min(3, total);
+  const centerOffset = desktopCount === 3 ? 1 : 0;
   const visibleDesktop = Array.from({ length: desktopCount }, (_, offset) => {
-    const idx = (active + offset) % total;
-    return { item: testimonials[idx], idx, isFront: offset === 0 };
+    const idx = (active - centerOffset + offset + total) % total;
+    return { item: testimonials[idx], idx, isCenter: offset === centerOffset };
   });
 
   return (
@@ -220,25 +223,29 @@ export default function Testimonials() {
               aria-label={testimonialsData.prevAriaLabel}
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
-              className="hidden h-11 w-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-[#F3F4F6] text-[#0A1F44] shadow-sm transition-colors hover:border-[#F26A0D] hover:text-[#F26A0D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26A0D] md:grid cursor-pointer"
+              className="hidden h-11 w-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-[#F3F4F6] text-[#0A1F44] shadow-sm transition-colors hover:border-[#F26A0D] hover:bg-[#F26A0D] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26A0D] md:grid cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" strokeWidth={2.6} />
             </motion.button>
 
-            <div className="hidden min-w-0 flex-1 grid-cols-3 gap-4 md:grid lg:gap-6">
-              {visibleDesktop.map(({ item, idx, isFront }, slot) => (
+            <div className="hidden min-w-0 flex-1 grid-cols-3 items-stretch gap-4 md:grid lg:gap-6">
+              {visibleDesktop.map(({ item, idx, isCenter }, slot) => (
                 <motion.div
                   key={`${item.name}-${idx}-${slot}`}
-                  initial={{ opacity: 0.75, x: dir * 24 }}
+                  initial={{ opacity: 0.8, x: dir * 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.35, ease: EASE }}
                   whileHover={{ y: -4 }}
-                  className="min-w-0"
+                  className="h-full min-w-0"
                 >
                   <Card
                     item={item}
-                    active={isFront}
-                    onSelect={() => go(idx, slot === 0 ? 1 : -1)}
+                    active={isCenter}
+                    onSelect={() => {
+                      if (slot < centerOffset) prev();
+                      else if (slot > centerOffset) next();
+                      else go(idx, 1);
+                    }}
                   />
                 </motion.div>
               ))}
@@ -264,8 +271,7 @@ export default function Testimonials() {
               aria-label={testimonialsData.nextAriaLabel}
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.94 }}
-              className="hidden h-11 w-11 shrink-0 place-items-center rounded-full text-white shadow-[0_10px_22px_-8px_rgba(242,106,13,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26A0D] md:grid cursor-pointer"
-              style={{ background: ORANGE }}
+              className="hidden h-11 w-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-[#F3F4F6] text-[#0A1F44] shadow-sm transition-colors hover:border-[#F26A0D] hover:bg-[#F26A0D] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26A0D] md:grid cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" strokeWidth={2.6} />
             </motion.button>
@@ -276,7 +282,7 @@ export default function Testimonials() {
               type="button"
               onClick={prev}
               aria-label={testimonialsData.prevAriaLabel}
-              className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-[#F3F4F6] text-[#0A1F44] md:hidden cursor-pointer"
+              className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-[#F3F4F6] text-[#0A1F44] transition-colors hover:border-[#F26A0D] hover:bg-[#F26A0D] hover:text-white md:hidden cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={2.6} />
             </button>
@@ -307,8 +313,7 @@ export default function Testimonials() {
               type="button"
               onClick={next}
               aria-label={testimonialsData.nextAriaLabel}
-              className="grid h-9 w-9 place-items-center rounded-full text-white md:hidden cursor-pointer"
-              style={{ background: ORANGE }}
+              className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-[#F3F4F6] text-[#0A1F44] transition-colors hover:border-[#F26A0D] hover:bg-[#F26A0D] hover:text-white md:hidden cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={2.6} />
             </button>
@@ -318,4 +323,3 @@ export default function Testimonials() {
     </section>
   );
 }
-

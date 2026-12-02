@@ -5,8 +5,8 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import Team from "@/components/Team";
 import HowItWorks from "@/components/HowItWorks";
 import Testimonials from "@/components/Testimonials";
-import Contact from "@/components/Contact";
 import Faqs from "@/components/Faqs";
+import Contact from "@/components/Contact";
 
 export default function HomePage() {
   return (
@@ -18,8 +18,9 @@ export default function HomePage() {
       <Team />
       <HowItWorks />
       <Testimonials />
-      <Contact />
       <Faqs />
+      <Contact />
     </>
   );
 }
+
